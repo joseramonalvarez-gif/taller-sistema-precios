@@ -401,15 +401,27 @@ const NAV = [{
   l: "Paso 5 — El proceso de venta como palanca",
   kind: "iframe",
   src: "paso5.html"
-} // 29
+},
+// 29
+// ═══ CASOS MANGO / HONDA — tras el vídeo y tras la tarea de la matriz ═══
+{
+  n: "Casos",
+  l: "Casos a los que volveremos al cierre"
+},
+// 30
+{
+  n: "Casos · vuelta",
+  l: "Volvemos a los casos del inicio"
+} // 31
 ];
 
 // ═══════════════════════════════════════════════════════
 // ORDER — orden de reproducción (pills, contador, navegación, modo presentación).
-// Inserta los pasos-iframe entre el Paso 0 (0–8) y el Paso 6 psicología (9–24).
+// Inserta los pasos-iframe entre el Paso 0 (0–8) y el Paso 6 psicología (9–24),
+// y los casos (30 tras el vídeo, 31 tras la tarea de la matriz).
 // Cambiar SOLO esta línea para reordenar; la lógica interna no se toca.
 // ═══════════════════════════════════════════════════════
-const ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 8, 25, 26, 27, 28, 29, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 22, 23, 24]; // cierre: 18(teaser),19(QR sorpresa),21(venta taller) RETIRADOS
+const ORDER = [0, 1, 2, 30, 3, 4, 5, 6, 7, 8, 25, 26, 27, 28, 29, 9, 10, 11, 12, 13, 14, 15, 16, 31, 17, 20, 22, 23, 24]; // cierre: 18(teaser),19(QR sorpresa),21(venta taller) RETIRADOS
 const orderPos = s => {
   const i = ORDER.indexOf(s);
   return i < 0 ? 0 : i;
@@ -1128,6 +1140,136 @@ function PreguntaApertura() {
       lineHeight: 1.75
     }
   }, "Nos gustar\xEDa saber c\xF3mo lo est\xE1is haciendo ahora mismo.", /*#__PURE__*/React.createElement("br", null), "No hay respuestas incorrectas."));
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN 30/31 — CASOS MANGO Y HONDA (al abrir y, con `vuelta`, al cerrar)
+// Fotos enteras (sin recorte) · clic = pantalla completa · clic o Esc = cerrar
+// r = proporción ancho/alto de la foto, para encajarla en el alto disponible
+// ═══════════════════════════════════════════════════════
+const CASOS = [{
+  n: "MANGO",
+  f: "assets/caso_mango.jpg",
+  r: 4 / 3
+}, {
+  n: "HONDA",
+  f: "assets/caso_honda.jpg",
+  r: 4 / 3
+}];
+function CasosPrecios({
+  vuelta
+}) {
+  const [zoom, setZoom] = useState(null);
+  // Esc cierra la foto ampliada sin salir del modo presentación
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = e => {
+      if (e.key === "Escape") {
+        e.stopImmediatePropagation();
+        setZoom(null);
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [zoom]);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "fi",
+    style: {
+      height: "100%",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      padding: "28px 32px 24px",
+      gap: 22
+    }
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      fontSize: "clamp(22px,2.8vw,34px)",
+      fontWeight: 600,
+      lineHeight: 1.15,
+      textAlign: "center",
+      flexShrink: 0
+    }
+  }, vuelta ? "Volvamos a los casos del inicio: " : "Dos casos sobre los que ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: Y
+    }
+  }, vuelta ? "\xBFqu\xE9 opin\xE1is ahora?" : "volveremos al cierre")), /*#__PURE__*/React.createElement("div", {
+    // contenedor de tamaño: las fotos se miden contra su alto (cqh) para no desbordar
+    style: {
+      flex: 1,
+      minHeight: 0,
+      width: "100%",
+      display: "flex",
+      gap: "clamp(16px,2vw,28px)",
+      containerType: "size"
+    }
+  }, CASOS.map(c => /*#__PURE__*/React.createElement("div", {
+    key: c.n,
+    style: {
+      flex: 1,
+      minWidth: 0,
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 12
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 15,
+      lineHeight: "18px",
+      fontFamily: FM,
+      fontWeight: 700,
+      letterSpacing: 4,
+      color: Y
+    }
+  }, c.n), /*#__PURE__*/React.createElement("img", {
+    src: c.f,
+    alt: c.n,
+    onClick: e => {
+      e.stopPropagation();
+      setZoom(c);
+    },
+    style: {
+      display: "block",
+      // 30px = rótulo (18) + separación (12)
+      width: `min(100%, calc((100cqh - 30px) * ${c.r}))`,
+      aspectRatio: `${c.r}`,
+      borderRadius: 12,
+      border: `1px solid ${C3}`,
+      cursor: "zoom-in"
+    }
+  })))),
+  // portal a <body>: la animación .fi crea un contexto de apilado que dejaría el contador por encima
+  zoom && ReactDOM.createPortal( /*#__PURE__*/React.createElement("div", {
+    onClick: e => {
+      e.stopPropagation();
+      setZoom(null);
+    },
+    style: {
+      position: "fixed",
+      inset: 0,
+      zIndex: 300,
+      background: "rgba(25,25,25,0.95)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 16,
+      cursor: "zoom-out"
+    }
+  }, /*#__PURE__*/React.createElement("img", {
+    className: "modal-box",
+    src: zoom.f,
+    alt: zoom.n,
+    style: {
+      display: "block",
+      maxWidth: "100%",
+      maxHeight: "100%",
+      objectFit: "contain",
+      borderRadius: 8
+    }
+  })), document.body));
 }
 
 // ═══════════════════════════════════════════════════════
@@ -3874,8 +4016,8 @@ function PresentacionNA() {
       ...base,
       ...o
     });
-    // sec 0-4: pantallas simples
-    for (let s = 0; s <= 4; s++) push({
+    // sec 0-4: pantallas simples, con los casos (30) entre el vídeo (2) y la apertura (3)
+    for (const s of [0, 1, 2, 30, 3, 4]) push({
       sec: s
     });
     // sec 5: Dolor (arrive + 7 reveals)
@@ -3988,6 +4130,10 @@ function PresentacionNA() {
     // sec 16: Tarea matriz (timer 5 min, 1 entrada — avance solo por teclado)
     push({
       sec: 16
+    });
+    // sec 31: vuelta a los casos del inicio
+    push({
+      sec: 31
     });
     // Cierre: recap(17) · qué os lleváis(20) · bono(22) · mensaje final(23) · gracias(24)
     // Retirados del flujo: 18(teaser), 19(QR sorpresa), 21(venta taller)
@@ -4185,7 +4331,9 @@ function PresentacionNA() {
       overflow: "hidden",
       position: "relative"
     }
-  }, sec === 0 && /*#__PURE__*/React.createElement(Bienvenida, null), sec === 1 && /*#__PURE__*/React.createElement(Portada, null), sec === 2 && /*#__PURE__*/React.createElement(VideoHumor, null), sec === 3 && /*#__PURE__*/React.createElement(PreguntaApertura, null), sec === 4 && /*#__PURE__*/React.createElement(Pizarra, null), sec === 5 && /*#__PURE__*/React.createElement(PuntosDolor, {
+  }, sec === 0 && /*#__PURE__*/React.createElement(Bienvenida, null), sec === 1 && /*#__PURE__*/React.createElement(Portada, null), sec === 2 && /*#__PURE__*/React.createElement(VideoHumor, null), sec === 30 && /*#__PURE__*/React.createElement(CasosPrecios, null), sec === 31 && /*#__PURE__*/React.createElement(CasosPrecios, {
+    vuelta: true
+  }), sec === 3 && /*#__PURE__*/React.createElement(PreguntaApertura, null),sec === 4 && /*#__PURE__*/React.createElement(Pizarra, null), sec === 5 && /*#__PURE__*/React.createElement(PuntosDolor, {
     visible: dolorVisible,
     setVisible: setDolorVisible
   }), sec === 6 && /*#__PURE__*/React.createElement(TransicionApp, null), sec === 7 && /*#__PURE__*/React.createElement(Objetivo, null), sec === 8 && /*#__PURE__*/React.createElement(HojaRuta, null), sec === 9 && /*#__PURE__*/React.createElement(Mecanismos, {
