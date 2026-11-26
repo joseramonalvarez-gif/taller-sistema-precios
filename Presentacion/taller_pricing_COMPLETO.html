@@ -1155,6 +1155,10 @@ const CASOS = [{
   n: "HONDA",
   f: "assets/caso_honda.jpg",
   r: 4 / 3
+}, {
+  n: "CASA TORO",
+  f: "assets/caso_casatoro.jpg",
+  r: 996 / 1340
 }];
 function CasosPrecios({
   vuelta
@@ -1190,7 +1194,7 @@ function CasosPrecios({
       textAlign: "center",
       flexShrink: 0
     }
-  }, vuelta ? "Volvamos a los casos del inicio: " : "Dos casos sobre los que ", /*#__PURE__*/React.createElement("span", {
+  }, vuelta ? "Volvamos a los casos del inicio: " : "Tres casos sobre los que ", /*#__PURE__*/React.createElement("span", {
     style: {
       color: Y
     }
@@ -1207,7 +1211,8 @@ function CasosPrecios({
   }, CASOS.map(c => /*#__PURE__*/React.createElement("div", {
     key: c.n,
     style: {
-      flex: 1,
+      // ancho proporcional a la foto: las tres quedan a la misma altura
+      flex: c.r,
       minWidth: 0,
       display: "flex",
       flexDirection: "column",
