@@ -1439,6 +1439,17 @@ function PuntosDolor({
 // SCREEN 6 — TRANSICIÓN AL DASHBOARD
 // TEXTO: Opción A pre-cargada — PENDIENTE DE CONFIRMACIÓN
 // ═══════════════════════════════════════════════════════
+// Dirección de la app de diagnóstico: el QR de la Bienvenida y el panel de resultados.
+// Al pasar a diagnostico.amurai.es, cambiar esta línea y regenerar assets/qr_diagnostico.svg.
+const DIAG_BASE = "https://diagnostico.nevadaamurai.com";
+function abrirPanelSala(e) {
+  e.stopPropagation(); // que el clic no avance el modo presentación
+  const previo = localStorage.getItem("diag_codigo_evento") || "";
+  const codigo = (window.prompt("C\xF3digo del evento de esta sesi\xF3n (el de la app de diagn\xF3stico):", previo) || "").trim();
+  if (!codigo) return;
+  localStorage.setItem("diag_codigo_evento", codigo);
+  window.open(`${DIAG_BASE}/dashboard/${encodeURIComponent(codigo)}`, "_blank", "noopener");
+}
 function TransicionApp() {
   return /*#__PURE__*/React.createElement("div", {
     className: "fi",
@@ -1456,26 +1467,38 @@ function TransicionApp() {
     style: {
       fontSize: "clamp(20px,3.2vw,38px)",
       fontWeight: 600,
-      lineHeight: 1.2,
-      maxWidth: 700
-    }
-  }, "Vuestro diagn\xF3stico es una ", /*#__PURE__*/React.createElement("span", {
-    style: {
+      lineHeight: 1.15,
+      maxWidth: 640,
       color: Y
     }
-  }, "foto fiel"), " de c\xF3mo pon\xE9is precios hoy"), /*#__PURE__*/React.createElement("p", {
+  }, "\xBFRecord\xE1is el diagn\xF3stico que hab\xE9is completado al llegar?"), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 17,
       color: GR,
-      maxWidth: 620,
+      maxWidth: 580,
       lineHeight: 1.8
     }
-  }, "Lo completasteis al empezar. Os llegar\xE1 el ", /*#__PURE__*/React.createElement("strong", {
+  }, "Vamos a ver ahora, en tiempo real, qu\xE9 nos dicen los datos del grupo sobre c\xF3mo est\xE1is fijando vuestros precios."), /*#__PURE__*/React.createElement("button", {
+    onClick: abrirPanelSala,
     style: {
-      color: W,
-      fontWeight: 600
+      marginTop: 8,
+      background: Y,
+      color: K,
+      border: "none",
+      borderRadius: 8,
+      padding: "12px 22px",
+      fontFamily: FM,
+      fontSize: 13,
+      fontWeight: 700,
+      letterSpacing: 1.5,
+      display: "inline-flex",
+      alignItems: "center",
+      gap: 8
     }
-  }, "informe completo a lo largo del d\xEDa"), ": revisadlo con calma cuando terminemos el taller."));
+  }, /*#__PURE__*/React.createElement(Ti, {
+    n: "chart-bar",
+    size: 18
+  }), "VER LOS RESULTADOS DE LA SALA"));
 }
 
 // ═══════════════════════════════════════════════════════
