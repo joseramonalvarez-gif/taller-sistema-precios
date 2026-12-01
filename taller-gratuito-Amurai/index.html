@@ -429,7 +429,7 @@ const NAV = [{
 // y los casos (30 tras el vídeo, 31 tras la tarea de la matriz).
 // Cambiar SOLO esta línea para reordenar; la lógica interna no se toca.
 // ═══════════════════════════════════════════════════════
-const ORDER = [0, 1, 2, 32, 33, 34, 3, 4, 7, 21, 9, 10, 11, 12, 13, 14, 15, 16, 35, 36, 37, 38, 24]; // TALLER GRATUITO: solo el Paso 6. El sistema completo (21) va al principio // cierre: 18(teaser),19(QR sorpresa),21(venta taller) RETIRADOS
+const ORDER = [0, 1, 2, 32, 33, 34, 3, 4, 6, 7, 21, 9, 10, 11, 12, 13, 14, 15, 16, 35, 36, 37, 38, 24]; // TALLER GRATUITO: solo el Paso 6. El sistema completo (21) va al principio // cierre: 18(teaser),19(QR sorpresa),21(venta taller) RETIRADOS
 const orderPos = s => {
   const i = ORDER.indexOf(s);
   return i < 0 ? 0 : i;
@@ -3164,26 +3164,12 @@ function VentaPrincipio() {
 // SCREEN 38 — Y ESTO ES SOLO EL PRINCIPIO (cierre del taller gratuito; texto del deck gratuito anterior)
 function PrincipioGratuito() {
   const items = [{
-    icon: "robot",
-    badge: "YA ENTREGADO",
-    badgeColor: Y,
-    badgeText: K,
-    t: "Agente GPT de ofertas psicológicas",
-    d: "Lo acabáis de ver."
-  }, {
     icon: "file-text",
     badge: "HOY",
     badgeColor: "#2D9B5A",
     badgeText: W,
     t: "Informe de diagnóstico ampliado",
     d: "Vuestro diagnóstico completo, en las próximas horas."
-  }, {
-    icon: "bulb",
-    badge: "PERMANENTE",
-    badgeColor: C3,
-    badgeText: W,
-    t: "Tips, herramientas y soluciones con IA",
-    d: "Canal permanente de la comunidad. Aplicables desde mañana."
   }, {
     icon: "lock-open",
     badge: "PRÓXIMAMENTE",
@@ -4187,8 +4173,8 @@ function PresentacionNA() {
       ...base,
       ...o
     });
-    // TALLER GRATUITO: bienvenida, portada, vídeo, un caso por pantalla, apertura, sala, objetivo, sistema completo
-    for (const s of [0, 1, 2, 32, 33, 34, 3, 4, 7, 21]) push({
+    // TALLER GRATUITO: bienvenida, portada, vídeo, un caso por pantalla, apertura, sala, diagnóstico, objetivo, sistema completo
+    for (const s of [0, 1, 2, 32, 33, 34, 3, 4, 6, 7, 21]) push({
       sec: s
     });
     // sec 9: Mecanismos (arrive + abrir/cerrar 5 ángulos)
