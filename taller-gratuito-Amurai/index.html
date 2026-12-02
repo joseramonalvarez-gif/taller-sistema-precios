@@ -1444,7 +1444,9 @@ function PuntosDolor({
 const DIAG_BASE = "https://diagnostico.amurai.es";
 function abrirPanelSala(e) {
   e.stopPropagation(); // que el clic no avance el modo presentación
-  window.open(`${DIAG_BASE}/admin/panel`, "_blank", "noopener");
+  // Proyección de resultados de la app: sin ?evento= abre el evento que esté abierto en el panel de admin.
+  // Requiere tener la sesión de admin iniciada en ese navegador.
+  window.open(`${DIAG_BASE}/admin/dashboard`, "_blank", "noopener");
 }
 function TransicionApp() {
   return /*#__PURE__*/React.createElement("div", {
