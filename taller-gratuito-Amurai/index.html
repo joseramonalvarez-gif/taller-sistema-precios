@@ -1440,15 +1440,11 @@ function PuntosDolor({
 // TEXTO: Opción A pre-cargada — PENDIENTE DE CONFIRMACIÓN
 // ═══════════════════════════════════════════════════════
 // Dirección de la app de diagnóstico: el QR de la Bienvenida y el panel de resultados.
-// Al pasar a diagnostico.amurai.es, cambiar esta línea y regenerar assets/qr_diagnostico.svg.
-const DIAG_BASE = "https://diagnostico.nevadaamurai.com";
+// El QR (assets/qr_diagnostico.svg) se regenera aparte si cambia el dominio.
+const DIAG_BASE = "https://diagnostico.amurai.es";
 function abrirPanelSala(e) {
   e.stopPropagation(); // que el clic no avance el modo presentación
-  const previo = localStorage.getItem("diag_codigo_evento") || "";
-  const codigo = (window.prompt("C\xF3digo del evento de esta sesi\xF3n (el de la app de diagn\xF3stico):", previo) || "").trim();
-  if (!codigo) return;
-  localStorage.setItem("diag_codigo_evento", codigo);
-  window.open(`${DIAG_BASE}/dashboard/${encodeURIComponent(codigo)}`, "_blank", "noopener");
+  window.open(`${DIAG_BASE}/admin/panel`, "_blank", "noopener");
 }
 function TransicionApp() {
   return /*#__PURE__*/React.createElement("div", {
